@@ -57,7 +57,7 @@ function renderHome(){
   h+='<section class="hero" id="top"><canvas id="geo" aria-hidden="true"></canvas><div class="hero-in"><div class="hero-txt">'+
    '<p class="eyebrow">'+esc(H.hello)+'</p><h1>'+esc(H.role)+'</h1><p class="tag">'+esc(H.tag)+'</p><p class="lead">'+esc(H.intro)+'</p>'+
    '<div class="cta"><a class="btn" href="#/projects">'+H.b1+'</a><a class="btn ghost" href="'+S.cv+'" download>'+H.b2+' <i>↓</i></a><a class="btn ghost" href="#/contact">'+H.b3+'</a></div></div>'+
-   '<div class="hero-photo"><div class="ring"><img src="img/profile.webp" alt="Ahmed Hossam" width="450" height="500"></div></div></div>'+
+   '<div class="hero-photo"><div class="ring"><span class="orb"></span><img src="img/profile.webp" alt="Ahmed Hossam" width="450" height="450"></div></div></div>'+
    '<div class="stats">'+H.stats.map(function(s){return '<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join("")+'</div></section>';
   h+='<section class="sec" id="about"><div class="wrap"><header class="sh"><h2>'+A.h+'</h2><p>'+A.sub+'</p></header><div class="about"><div>'+A.p.map(function(x){return '<p>'+esc(x)+'</p>'}).join("")+'</div>'+
    '<aside class="card facts"><dl><dt>'+A.edu+'</dt><dd>'+esc(A.eduV)+'</dd><dt>'+A.loc+'</dt><dd>'+esc(A.locV)+'</dd><dt>'+A.langs+'</dt><dd>'+esc(A.langsV)+'</dd></dl></aside></div></div></section>';
@@ -84,12 +84,25 @@ function renderHome(){
   var q=$("#q"); q.value=state.q; q.oninput=function(){state.q=q.value;renderGrid()};
   $$("#skillTabs button").forEach(function(b){b.onclick=function(){state.skill=b.dataset.id;skillsBody()}});
   $("#form").addEventListener("submit",submitForm);
-  initHero(); initMap();
+  initHero(); initMap(); initFx();
 }
 function renderExtra(){
   $("#xgal").innerHTML=S.extraGallery.map(function(g,i){return '<button class="gi" data-i="'+i+'"><img loading="lazy" src="'+img(g.img,1)+'" alt="'+esc(L(g))+'"><span>'+esc(L(g))+'</span></button>'}).join("");
   $$("#xgal .gi").forEach(function(b){b.onclick=function(){openLb(S.extraGallery,+b.dataset.i)}});
 }
+
+/* ---------- effects ---------- */
+var io=null;
+function initFx(){
+  if(io) io.disconnect();
+  var els=$$(".sec .wrap, .stats");
+  if(!("IntersectionObserver" in window)){return}
+  io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");$$(".sh",e.target).forEach(function(x){x.classList.add("in")});io.unobserve(e.target)}})},{threshold:.08});
+  els.forEach(function(e){e.classList.add("rv");io.observe(e)});
+}
+document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".card");if(c){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}},{passive:true});
+var bar=document.createElement("div");bar.className="progress";document.body.appendChild(bar);
+window.addEventListener("scroll",function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform="scaleX("+(h>0?scrollY/h:0)+")"},{passive:true});
 
 /* ---------- hero canvas ---------- */
 function initHero(){
