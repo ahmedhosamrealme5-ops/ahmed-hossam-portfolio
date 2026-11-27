@@ -14,7 +14,7 @@ function img(n,thumb){return "img/"+n+(thumb?"-t":"")+".webp"}
 function applyLang(){
   document.documentElement.lang=lang; document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   $("#skip").textContent=t().skipLink;
-  $("#menu").innerHTML=["about","skills","projects","map","experience","certs","services","contact"].map(function(k){return '<a href="#/'+k+'" data-k="'+k+'">'+t().nav[k]+'</a>'}).join("");
+  $("#menu").innerHTML=["map","about","skills","projects","experience","certs","services","contact"].map(function(k){return '<a href="#/'+k+'" data-k="'+k+'">'+t().nav[k]+'</a>'}).join("");
   var lb=$("#langBtn"); lb.textContent=t().lang; lb.setAttribute("aria-label",t().langLabel);
   $("#foot").textContent=t().footer; $("#toTop").textContent=t().top+" ↑";
   $("#lbClose").setAttribute("aria-label",t().lb.close);
@@ -59,6 +59,7 @@ function renderHome(){
    '<div class="cta"><a class="btn" href="#/projects">'+H.b1+'</a><a class="btn ghost" href="'+S.cv+'" download>'+H.b2+' <i>↓</i></a><a class="btn ghost" href="#/contact">'+H.b3+'</a></div></div>'+
    '<div class="hero-photo"><div class="ring"><span class="orb"></span><img src="img/profile.webp" alt="Ahmed Hossam" width="450" height="450"></div></div></div>'+
    '<div class="stats">'+H.stats.map(function(s){return '<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join("")+'</div></section>';
+  h+='<section class="sec alt" id="map"><div class="wrap"><header class="sh"><h2>'+t().map.h+'</h2><p>'+t().map.sub+'</p></header><div class="card mapbox"><div id="lmap" role="region" aria-label="'+t().map.h+'"></div></div></div></section>';
   h+='<section class="sec" id="about"><div class="wrap"><header class="sh"><h2>'+A.h+'</h2><p>'+A.sub+'</p></header><div class="about"><div>'+A.p.map(function(x){return '<p>'+esc(x)+'</p>'}).join("")+'</div>'+
    '<aside class="card facts"><dl><dt>'+A.edu+'</dt><dd>'+esc(A.eduV)+'</dd><dt>'+A.loc+'</dt><dd>'+esc(A.locV)+'</dd><dt>'+A.langs+'</dt><dd>'+esc(A.langsV)+'</dd></dl></aside></div></div></section>';
   h+='<section class="sec alt" id="skills"><div class="wrap"><header class="sh"><h2>'+t().skills.h+'</h2><p>'+t().skills.sub+'</p></header>'+
@@ -66,7 +67,6 @@ function renderHome(){
   h+='<section class="sec" id="projects"><div class="wrap"><header class="sh"><h2>'+t().projects.h+'</h2><p>'+t().projects.sub+'</p></header>'+
    '<div class="filters"><div class="chips" id="chips"><button data-f="all">'+t().projects.all+'</button>'+S.categories.map(function(c){return '<button data-f="'+c.id+'">'+esc(L(c))+'</button>'}).join("")+'</div>'+
    '<div class="search"><input id="q" type="search" placeholder="'+t().projects.search+'" aria-label="'+t().projects.search+'"><span id="pcount"></span></div></div><div class="grid" id="grid"></div></div></section>';
-  h+='<section class="sec alt" id="map"><div class="wrap"><header class="sh"><h2>'+t().map.h+'</h2><p>'+t().map.sub+'</p></header><div class="card mapbox"><div id="lmap" role="region" aria-label="'+t().map.h+'"></div></div></div></section>';
   h+='<section class="sec" id="extra"><div class="wrap"><header class="sh"><h2>'+t().extra.h+'</h2><p>'+t().extra.sub+'</p></header><div class="gal" id="xgal"></div></div></section>';
   h+='<section class="sec alt" id="experience"><div class="wrap"><header class="sh"><h2>'+t().exp.h+'</h2></header><ol class="timeline">'+
    S.experience.map(function(e){return '<li><div class="dot"></div><div class="card"><h3>'+esc(L(e.role))+'</h3>'+e.orgs.map(function(o){return '<p class="org">'+esc(L(o))+'</p>'}).join("")+'<ul>'+L(e.items).map(function(i){return '<li>'+esc(i)+'</li>'}).join("")+'</ul></div></li>'}).join("")+'</ol></div></section>';
@@ -111,7 +111,7 @@ document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.ta
 var tt=document.createElement("button");tt.className="totop";tt.type="button";tt.setAttribute("aria-label","Back to top");tt.textContent="↑";document.body.appendChild(tt);tt.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
 window.addEventListener("scroll",function(){tt.classList.toggle("show",scrollY>700);
   var y=scrollY,hp=document.querySelector(".hero-photo");if(hp&&y<900&&!matchMedia("(prefers-reduced-motion: reduce)").matches)hp.style.marginTop=(-y*0.06)+"px";
-  var cur=null;["about","skills","projects","map","experience","certs","services","contact"].forEach(function(k){var el=document.getElementById(k);if(el&&el.getBoundingClientRect().top<140)cur=k});
+  var cur=null;["map","about","skills","projects","experience","certs","services","contact"].forEach(function(k){var el=document.getElementById(k);if(el&&el.getBoundingClientRect().top<140)cur=k});
   $$("#menu a").forEach(function(a){a.classList.toggle("act",a.dataset.k===cur)})},{passive:true});
 
 /* ---------- hero canvas ---------- */
@@ -226,7 +226,7 @@ function submitForm(e){
 }
 
 /* ---------- router ---------- */
-var sections=["about","skills","projects","map","experience","certs","services","contact","extra"];
+var sections=["map","about","skills","projects","experience","certs","services","contact","extra"];
 var current=null;
 function route(){
   var h=location.hash.replace(/^#\/?/,""); var m=h.match(/^project\/(.+)$/);

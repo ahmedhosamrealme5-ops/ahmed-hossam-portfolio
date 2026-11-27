@@ -1,6 +1,6 @@
 window.I18N = {
  en:{
-  nav:{about:"About",skills:"Skills",projects:"Projects",map:"Map",experience:"Experience",certs:"Certifications",services:"Services",contact:"Contact"},
+  nav:{map:"Map",about:"About",skills:"Skills",projects:"Projects",experience:"Experience",certs:"Certifications",services:"Services",contact:"Contact"},
   skipLink:"Skip to content",
   hero:{hello:"Hello, I'm Ahmed Hossam",role:"GIS Analyst & Spatial Data Specialist",tag:"Turning Geographic Data Into Meaningful Insights.",
    intro:"I specialize in Geographic Information Systems, remote sensing, spatial analysis and geospatial visualization, turning real geographic datasets into clear maps, networks and interactive applications.",
@@ -28,7 +28,7 @@ window.I18N = {
   lang:"العربية", langLabel:"Switch to Arabic", top:"Back to top"
  },
  ar:{
-  nav:{about:"نبذة",skills:"المهارات",projects:"المشاريع",map:"الخريطة",experience:"الخبرات",certs:"الشهادات",services:"الخدمات",contact:"تواصل"},
+  nav:{map:"الخريطة",about:"نبذة",skills:"المهارات",projects:"المشاريع",experience:"الخبرات",certs:"الشهادات",services:"الخدمات",contact:"تواصل"},
   skipLink:"تخطَّ إلى المحتوى",
   hero:{hello:"مرحبًا، أنا أحمد حسام",role:"محلل نظم معلومات جغرافية وأخصائي بيانات مكانية",tag:"نحوّل البيانات الجغرافية إلى رؤى ذات معنى.",
    intro:"أتخصص في نظم المعلومات الجغرافية والاستشعار عن بعد والتحليل المكاني والتمثيل المرئي للبيانات الجغرافية، وأحوّل البيانات الجغرافية الحقيقية إلى خرائط وشبكات وتطبيقات تفاعلية واضحة.",

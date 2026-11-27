@@ -11,8 +11,7 @@ window.SITE = {
     {id:"remote", en:"Remote Sensing", ar:"الاستشعار عن بعد"},
     {id:"terrain", en:"Terrain Analysis", ar:"تحليل التضاريس"},
     {id:"thematic", en:"Thematic Mapping", ar:"الخرائط الموضوعية"},
-    {id:"webgis", en:"Web GIS & Dashboards", ar:"الويب جي آي إس ولوحات المعلومات"},
-    {id:"data", en:"Data & Research", ar:"البيانات والأبحاث"}
+    {id:"webgis", en:"Web GIS & Dashboards", ar:"الويب جي آي إس ولوحات المعلومات"}
   ],
   projects: [
   {
@@ -126,34 +125,6 @@ window.SITE = {
     ],
     video:{src:"video/covid-dashboard.mp4", poster:"covid-dashboard-poster", en:"Screen recording of the COVID-19 dashboard", ar:"تسجيل شاشة للوحة معلومات كوفيد-19"},
     geo:null
-  },
-  {
-    slug:"egypt-admin-database", cat:"data", n:7,
-    title:{en:"Egypt Administrative GIS Database", ar:"قاعدة بيانات إدارية جغرافية لمصر"},
-    location:{en:"Egypt", ar:"مصر"},
-    date:{en:"2025", ar:"2025"},
-    tools:["ArcGIS Pro"],
-    cover:null,
-    overview:{en:"A GIS database of Egyptian administrative boundaries, structured by governorate and district/markaz.", ar:"قاعدة بيانات جغرافية للحدود الإدارية المصرية، منظمة حسب المحافظات والمراكز/الأقسام."},
-    method:{en:["Digitized Egyptian administrative boundaries.","Structured governorates and districts/markazes.","Created Arabic attribute tables.","Performed spatial queries and attribute analysis across 357 administrative units."], ar:["رقمنة الحدود الإدارية المصرية.","هيكلة المحافظات والمراكز/الأقسام.","إنشاء جداول بيانات وصفية باللغة العربية.","تنفيذ استعلامات مكانية وتحليل للجداول عبر 357 وحدة إدارية."]},
-    analyses:{en:["Spatial queries","Attribute analysis"], ar:["الاستعلامات المكانية","تحليل البيانات الوصفية"]},
-    outputs:{en:["Administrative boundary database with Arabic attributes"], ar:["قاعدة بيانات للحدود الإدارية بجداول وصفية عربية"]},
-    gallery:[], placeholder:true,
-    geo:{lat:26.8,lng:30.8, en:"Egypt (national scope)", ar:"مصر (نطاق وطني)", approx:true}
-  },
-  {
-    slug:"el-libbeny-field-study", cat:"data", n:8,
-    title:{en:"Graduation Project – El-Libbeny Street Field Study", ar:"مشروع التخرج – دراسة ميدانية لشارع اللبيني"},
-    location:{en:"El-Libbeny Street", ar:"شارع اللبيني"},
-    institution:{en:"Cairo University, Faculty of Arts, Geography Department", ar:"جامعة القاهرة، كلية الآداب، قسم الجغرافيا"},
-    date:{en:"2026", ar:"2026"},
-    tools:["Fieldwork","GIS"],
-    cover:null,
-    overview:{en:"Graduation research based on on-site geographic fieldwork, integrating field observations with GIS mapping.", ar:"بحث التخرج القائم على عمل ميداني جغرافي، يدمج الملاحظات الميدانية مع تقنيات الخرائط في نظم المعلومات الجغرافية."},
-    method:{en:["Conducted on-site geographic fieldwork.","Collected spatial and socioeconomic data.","Documented land use, infrastructure and human activity patterns.","Integrated field observations with GIS mapping techniques."], ar:["تنفيذ عمل ميداني جغرافي في الموقع.","جمع بيانات مكانية واجتماعية واقتصادية.","توثيق استخدام الأرض والبنية التحتية وأنماط النشاط البشري.","دمج الملاحظات الميدانية مع تقنيات رسم الخرائط."]},
-    analyses:{en:["Land use documentation","Infrastructure and human activity patterns"], ar:["توثيق استخدام الأرض","البنية التحتية وأنماط النشاط البشري"]},
-    outputs:{en:["Geographic research and spatial visualization"], ar:["بحث جغرافي وتصور مكاني"]},
-    gallery:[], placeholder:true, geo:null
   }
   ],
   extraGallery:[

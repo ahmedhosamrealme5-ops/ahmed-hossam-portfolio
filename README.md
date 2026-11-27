@@ -23,7 +23,7 @@ Upload a new PDF to `cv/` with the same name `Ahmed_Hossam_CV.pdf` (Add file > U
 ### Add or change a project
 In `js/data.js`, copy one block inside `projects:[ ... ]`, change `slug`, texts (`en` and `ar`), `tools`, `cover` and `gallery`.
 Images: upload to `img/` as `.webp` (full size) and `-t.webp` (small thumbnail, about 800px wide). Use the file name without `.webp` in `cover`/`gallery`.
-Projects 7 and 8 currently show a placeholder: add `gallery` items and a `cover` to replace it, and remove `placeholder:true`.
+The Data & Research projects (Egypt administrative database, El-Libbeny field study) were removed at the owner's request until images are available.
 
 ### Map markers
 Each project has `geo:{lat,lng}`. Markers with `approx:true` are shown as regional (dashed). Use `geo:null` to hide a project from the map.
