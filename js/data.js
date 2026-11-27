@@ -4,7 +4,9 @@ window.SITE = {
   phone: "+20 121 093 3569",
   linkedin: "https://www.linkedin.com/in/ahmed-hossam-2b8972377",
   cv: "cv/Ahmed_Hossam_CV.pdf",
-  formEndpoint: "https://formsubmit.co/ajax/ahmedhosam869@gmail.com",
+  formEndpoint: "https://api.web3forms.com/submit",
+  web3formsKey: "", // free access key from web3forms.com (emailed to the owner); until set, the form opens the visitor's email app instead
+  email: "ahmedhosam869@gmail.com",
   youtube: "", // optional: paste your YouTube channel URL to show a link
   categories: [
     {id:"urban", en:"Urban & Networks", ar:"العمران والشبكات"},

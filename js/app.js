@@ -217,12 +217,19 @@ function submitForm(e){
   if(!ok){var fe=$(".bad",f); if(fe)fe.focus(); return}
   if(d._honey){st.className="status good";st.textContent=C.ok;return}
   var btn=$("#sendBtn"); btn.disabled=true; btn.textContent=C.sending;
-  d._subject="Portfolio contact: "+d.subject; d._template="table"; d._captcha="false"; delete d._honey;
-  fetch(S.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)})
-   .then(function(r){return r.json().then(function(j){if(!r.ok||(j.success!==true&&j.success!=="true"))throw new Error(j.message||"fail");return j})})
-   .then(function(){st.className="status good";st.textContent=C.ok;f.reset()})
-   .catch(function(){st.className="status bad";st.textContent=C.fail})
-   .then(function(){btn.disabled=false;btn.textContent=C.send});
+  var C2=C;
+  function fallback(msg){
+    var body=d.message+"\n\n"+d.name+" <"+d.email+">";
+    var href="mailto:"+S.email+"?subject="+encodeURIComponent("Portfolio contact: "+d.subject)+"&body="+encodeURIComponent(body);
+    st.className="status bad"; st.textContent=msg+" ";
+    var a=document.createElement("a"); a.href=href; a.className="btn"; a.style.marginTop="10px"; a.textContent=C2.mailto; st.appendChild(document.createElement("br")); st.appendChild(a);
+    btn.disabled=false; btn.textContent=C2.send;
+  }
+  if(!S.web3formsKey){fallback(C.fail);return}
+  fetch(S.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:S.web3formsKey,name:d.name,email:d.email,subject:"Portfolio contact: "+d.subject,message:d.message,botcheck:""})})
+   .then(function(r){return r.json().then(function(j){if(!r.ok||j.success!==true)throw new Error(j.message||"fail");return j})})
+   .then(function(){st.className="status good";st.textContent=C.ok;f.reset();btn.disabled=false;btn.textContent=C.send})
+   .catch(function(){fallback(C.fail)});
 }
 
 /* ---------- router ---------- */
