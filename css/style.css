@@ -133,3 +133,29 @@ video{width:100%;border-radius:var(--r);border:1px solid var(--line);background:
 .dot{box-shadow:0 0 0 0 rgba(34,211,238,.5);animation:ping 3s infinite}@keyframes ping{70%{box-shadow:0 0 0 10px rgba(34,211,238,0)}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.ring:before,.ring:after,.ring .orb,.hero-photo,.hero:before,.hero:after,.hero h1,.dot{animation:none!important}}
 @media(max-width:900px){.hero:before,.hero:after{display:none}.ring{width:210px}}
+/* ===== micro-interactions ===== */
+.rv-i{opacity:0;transform:translateY(24px) scale(.98);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*70ms)}.rv-i.in{opacity:1;transform:none}
+#main>*{animation:pageIn .5s ease both}@keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
+.menu a{position:relative}.menu a:after{content:"";position:absolute;inset-inline:11px;bottom:3px;height:2px;border-radius:2px;background:var(--cy);transform:scaleX(0);transition:transform .3s}.menu a:hover:after,.menu a.act:after{transform:scaleX(1)}
+.btn i,.btn .arr{display:inline-block;font-style:normal;transition:transform .25s}.btn:hover .arr{transform:translateX(5px)}[dir=rtl] .btn:hover .arr{transform:scaleX(-1) translateX(5px)}
+.btn:hover i:not(.arr){animation:nudge .7s ease infinite}@keyframes nudge{50%{transform:translateY(3px)}}
+.btn:active,.chips button:active,.tabs button:active,.lang:active,.soc:active{transform:scale(.96)}
+.chips button,.tabs button,.lang,.soc{transition:transform .2s,background .25s,border-color .25s,color .25s,box-shadow .25s}
+.chips button:hover,.soc:hover{transform:translateY(-2px)}.soc:hover{box-shadow:0 10px 24px -12px rgba(34,211,238,.5)}
+.tabs button i{transition:transform .35s}.tabs button:hover i,.tabs button.on i{transform:rotate(90deg) scale(1.2)}
+.pills li{transition:transform .2s,background .2s,border-color .2s;animation:pop .45s both;animation-delay:calc(var(--i,0)*35ms)}.pills li:hover{transform:translateY(-3px);background:rgba(34,211,238,.16);border-color:var(--cy)}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(6px)}}
+.logo{transition:transform .4s}.brand:hover .logo{transform:rotate(-8deg) scale(1.08)}
+.burger span{transition:transform .3s,opacity .2s}.burger[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}.burger[aria-expanded=true] span:nth-child(2){opacity:0}.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu{transition:opacity .25s}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}@keyframes rip{to{transform:scale(4);opacity:0}}
+.btn.ghost .ripple,.chips .ripple{background:rgba(34,211,238,.3)}
+.gi img,.hero-img img{transition:transform .5s}.gi:hover img{transform:scale(1.06)}.gi{overflow:hidden}
+.lb:not([hidden]){animation:fade .25s}.lb:not([hidden]) img{animation:zoom .3s}@keyframes fade{from{opacity:0}}@keyframes zoom{from{opacity:0;transform:scale(.94)}}
+.lb button{transition:background .2s,transform .2s}.lb button:hover{transform:scale(1.1)}
+.mk span{transition:transform .2s}.mk:hover span{transform:scale(1.2)}
+.form input,.form textarea{transition:border-color .25s,box-shadow .25s}.form input:focus,.form textarea:focus{box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+.status.good,.status.bad{animation:pop .4s both}
+.totop{position:fixed;bottom:20px;inset-inline-end:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(18,29,56,.9);color:var(--cy);font-size:20px;cursor:pointer;opacity:0;transform:translateY(14px);pointer-events:none;transition:.3s;z-index:40}.totop.show{opacity:1;transform:none;pointer-events:auto}.totop:hover{border-color:var(--cy);transform:translateY(-3px)}
+.chk li{transition:transform .2s}.chk li:hover{transform:translateX(4px)}[dir=rtl] .chk li:hover{transform:translateX(-4px)}
+@media(prefers-reduced-motion:reduce){.rv-i{opacity:1;transform:none;transition:none}#main>*,.pills li,.lb:not([hidden]),.lb:not([hidden]) img{animation:none!important}.ripple{display:none}.btn:hover i{animation:none!important}}

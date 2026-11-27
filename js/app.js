@@ -43,12 +43,12 @@ function filtered(){
 }
 function renderGrid(){
   var list=filtered();
-  $("#grid").innerHTML=list.length?list.map(projectCard).join(""):'<p class="none">'+t().projects.none+'</p>';
+  $("#grid").innerHTML=list.length?list.map(projectCard).join(""):'<p class="none">'+t().projects.none+'</p>'; if(current==="home"&&window.__fx)reobserve();
   $("#pcount").textContent=list.length+" "+t().projects.count;
 }
 function skillsBody(){
   var sk=S.skills.filter(function(s){return s.id===state.skill})[0];
-  $("#skillBody").innerHTML='<h3>'+esc(L(sk.title))+'</h3><ul class="pills">'+L(sk.items).map(function(i){return '<li>'+esc(i)+'</li>'}).join("")+'</ul>';
+  $("#skillBody").innerHTML='<h3>'+esc(L(sk.title))+'</h3><ul class="pills">'+L(sk.items).map(function(i,n){return '<li style="--i:'+n+'">'+esc(i)+'</li>'}).join("")+'</ul>';
   $$("#skillTabs button").forEach(function(b){var on=b.dataset.id===state.skill;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
 }
 function renderHome(){
@@ -84,7 +84,7 @@ function renderHome(){
   var q=$("#q"); q.value=state.q; q.oninput=function(){state.q=q.value;renderGrid()};
   $$("#skillTabs button").forEach(function(b){b.onclick=function(){state.skill=b.dataset.id;skillsBody()}});
   $("#form").addEventListener("submit",submitForm);
-  initHero(); initMap(); initFx();
+  initHero(); initMap(); initFx(); window.__fx=1;
 }
 function renderExtra(){
   $("#xgal").innerHTML=S.extraGallery.map(function(g,i){return '<button class="gi" data-i="'+i+'"><img loading="lazy" src="'+img(g.img,1)+'" alt="'+esc(L(g))+'"><span>'+esc(L(g))+'</span></button>'}).join("");
@@ -95,14 +95,24 @@ function renderExtra(){
 var io=null;
 function initFx(){
   if(io) io.disconnect();
-  var els=$$(".sec .wrap, .stats");
   if(!("IntersectionObserver" in window)){return}
   io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");$$(".sh",e.target).forEach(function(x){x.classList.add("in")});io.unobserve(e.target)}})},{threshold:.08});
-  els.forEach(function(e){e.classList.add("rv");io.observe(e)});
+  $$(".sec .wrap, .stats").forEach(function(e){e.classList.add("rv");io.observe(e)});
+  ["#grid > .pcard",".stat",".certs .cert",".timeline > li","#xgal .gi",".skills .tabs button",".about p",".socs .soc"].forEach(function(sel){
+    $$(sel).forEach(function(e,i){e.style.setProperty("--i",i%6);e.classList.add("rv-i");io.observe(e)});
+  });
 }
+function reobserve(){ $$("#grid > .pcard").forEach(function(e,i){e.style.setProperty("--i",i%6);e.classList.add("rv-i");requestAnimationFrame(function(){e.classList.add("in")})}) }
 document.addEventListener("pointermove",function(e){var c=e.target.closest&&e.target.closest(".card");if(c){var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}},{passive:true});
 var bar=document.createElement("div");bar.className="progress";document.body.appendChild(bar);
 window.addEventListener("scroll",function(){var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform="scaleX("+(h>0?scrollY/h:0)+")"},{passive:true});
+
+document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest(".btn,.chips button,.tabs button");if(!b||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)/3,s=document.createElement("span");s.className="ripple";s.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";if(getComputedStyle(b).position==="static")b.style.position="relative";b.style.overflow="hidden";b.appendChild(s);setTimeout(function(){s.remove()},650)});
+var tt=document.createElement("button");tt.className="totop";tt.type="button";tt.setAttribute("aria-label","Back to top");tt.textContent="↑";document.body.appendChild(tt);tt.onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
+window.addEventListener("scroll",function(){tt.classList.toggle("show",scrollY>700);
+  var y=scrollY,hp=document.querySelector(".hero-photo");if(hp&&y<900&&!matchMedia("(prefers-reduced-motion: reduce)").matches)hp.style.marginTop=(-y*0.06)+"px";
+  var cur=null;["about","skills","projects","map","experience","certs","services","contact"].forEach(function(k){var el=document.getElementById(k);if(el&&el.getBoundingClientRect().top<140)cur=k});
+  $$("#menu a").forEach(function(a){a.classList.toggle("act",a.dataset.k===cur)})},{passive:true});
 
 /* ---------- hero canvas ---------- */
 function initHero(){
